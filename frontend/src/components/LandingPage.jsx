@@ -7,6 +7,10 @@ import { Textarea } from "./ui/textarea";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
 import { Phone, Mail, MapPin, Microscope, FlaskConical, Stethoscope, ChevronDown, Menu, X, TestTube, Activity, FileText, Heart } from "lucide-react";
 import { mockData } from "../utils/mock";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const LandingPage = () => {
   const [showContactForm, setShowContactForm] = useState(false);
