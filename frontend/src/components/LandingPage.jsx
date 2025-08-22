@@ -53,15 +53,11 @@ const LandingPage = () => {
       <header className="bg-white/95 backdrop-blur-md border-b border-blue-100 sticky top-0 z-50 transition-all duration-300 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg">
-              <Microscope className="h-7 w-7 text-white" />
-            </div>
-            <div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                Alfa Lab
-              </span>
-              <p className="text-sm text-gray-500 -mt-1">Prishtinë</p>
-            </div>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_alfa-medical/artifacts/zakgyqpg_logo1.png" 
+              alt="Alfa Lab Logo"
+              className="h-10 w-auto"
+            />
           </div>
           
           {/* Desktop Navigation */}
