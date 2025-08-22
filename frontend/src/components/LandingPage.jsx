@@ -327,11 +327,13 @@ const LandingPage = () => {
             {/* Company Info */}
             <div className="md:col-span-2 space-y-6">
               <div className="flex items-center space-x-3">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_alfa-medical/artifacts/zakgyqpg_logo1.png" 
-                  alt="Alfa Lab Logo"
-                  className="h-12 w-auto"
-                />
+                <div className="bg-white rounded-lg p-2">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_alfa-medical/artifacts/zakgyqpg_logo1.png" 
+                    alt="Alfa Lab Logo"
+                    className="h-8 w-auto"
+                  />
+                </div>
               </div>
               <p className="text-gray-300 leading-relaxed max-w-lg">
                 Laboratori mjekësor më modern në Prishtinë që ofron shërbime të specializuara për analiza 
