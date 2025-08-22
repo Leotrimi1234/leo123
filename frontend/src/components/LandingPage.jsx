@@ -31,12 +31,35 @@ const LandingPage = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mock form submission - will be replaced with API call
-    alert("Faleminderit për mesazhin! Do t'ju kontaktojmë së shpejti.");
-    setFormData({ name: "", email: "", phone: "", message: "" });
-    setShowContactForm(false);
+    setIsSubmitting(true);
+    setSubmitMessage("");
+
+    try {
+      const response = await axios.post(`${API}/contact/submit`, {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone || null,
+        message: formData.message || null
+      });
+
+      if (response.data.success) {
+        setSubmitMessage(response.data.message);
+        setFormData({ name: "", email: "", phone: "", message: "" });
+        
+        // Auto-hide form after 3 seconds
+        setTimeout(() => {
+          setShowContactForm(false);
+          setSubmitMessage("");
+        }, 3000);
+      }
+    } catch (error) {
+      console.error("Error submitting contact form:", error);
+      setSubmitMessage("Ka ndodhur një gabim. Ju lutem provoni përsëri.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToContact = () => {
