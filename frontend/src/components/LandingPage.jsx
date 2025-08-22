@@ -53,11 +53,13 @@ const LandingPage = () => {
       <header className="bg-white/95 backdrop-blur-md border-b border-blue-100 sticky top-0 z-50 transition-all duration-300 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-3">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_alfa-medical/artifacts/zakgyqpg_logo1.png" 
-              alt="Alfa Lab Logo"
-              className="h-10 w-auto"
-            />
+            <div className="bg-gray-900 rounded-lg p-2">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_alfa-medical/artifacts/zakgyqpg_logo1.png" 
+                alt="Alfa Lab Logo"
+                className="h-8 w-auto"
+              />
+            </div>
           </div>
           
           {/* Desktop Navigation */}
