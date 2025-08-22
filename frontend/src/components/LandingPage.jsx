@@ -272,6 +272,12 @@ const LandingPage = () => {
 
             <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-blue-100">
               <CardContent className="p-8">
+                {submitMessage && (
+                  <div className={`p-4 rounded-lg mb-6 ${submitMessage.includes("sukses") ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
+                    {submitMessage}
+                  </div>
+                )}
+                
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
@@ -282,6 +288,7 @@ const LandingPage = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
+                        disabled={isSubmitting}
                         className="border-blue-200 focus:border-blue-400 focus:ring-blue-400"
                         placeholder="Shkruani emrin tuaj"
                       />
@@ -293,6 +300,7 @@ const LandingPage = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
+                        disabled={isSubmitting}
                         className="border-blue-200 focus:border-blue-400 focus:ring-blue-400"
                         placeholder="045 XXX XXX"
                       />
@@ -308,6 +316,7 @@ const LandingPage = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
+                      disabled={isSubmitting}
                       className="border-blue-200 focus:border-blue-400 focus:ring-blue-400"
                       placeholder="email@example.com"
                     />
@@ -321,6 +330,7 @@ const LandingPage = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       rows={5}
+                      disabled={isSubmitting}
                       className="border-blue-200 focus:border-blue-400 focus:ring-blue-400"
                       placeholder="Shkruani mesazhin tuaj këtu..."
                     />
@@ -329,13 +339,15 @@ const LandingPage = () => {
                   <div className="flex gap-4">
                     <Button 
                       type="submit" 
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 flex-1"
+                      disabled={isSubmitting}
+                      className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 flex-1"
                     >
-                      Dërgo Mesazhin
+                      {isSubmitting ? "Duke dërguar..." : "Dërgo Mesazhin"}
                     </Button>
                     <Button 
                       type="button" 
                       variant="outline" 
+                      disabled={isSubmitting}
                       onClick={() => setShowContactForm(false)}
                       className="border-blue-300 text-blue-600 hover:bg-blue-50 px-8 py-3 rounded-lg transition-all duration-300"
                     >
