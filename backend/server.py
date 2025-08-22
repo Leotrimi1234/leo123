@@ -68,6 +68,47 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+# Contact Messages Endpoints
+@api_router.post("/contact/submit")
+async def submit_contact_message(contact_data: ContactMessageCreate):
+    try:
+        # Create contact message object
+        contact_message = ContactMessage(
+            name=contact_data.name,
+            email=contact_data.email,
+            phone=contact_data.phone,
+            message=contact_data.message
+        )
+        
+        # Insert into database
+        result = await db.contact_messages.insert_one(contact_message.dict())
+        
+        if result.inserted_id:
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "success": True,
+                    "message": "Mesazhi u dërgua me sukses! Do t'ju kontaktojmë së shpejti.",
+                    "id": contact_message.id
+                }
+            )
+        else:
+            raise HTTPException(status_code=500, detail="Gabim në ruajtjen e mesazhit")
+            
+    except Exception as e:
+        logger.error(f"Error submitting contact message: {str(e)}")
+        raise HTTPException(status_code=500, detail="Gabim në dërgimin e mesazhit")
+
+@api_router.get("/contact/messages", response_model=List[ContactMessage])
+async def get_contact_messages():
+    try:
+        # Get all messages sorted by timestamp (newest first)
+        messages = await db.contact_messages.find().sort("timestamp", -1).to_list(1000)
+        return [ContactMessage(**message) for message in messages]
+    except Exception as e:
+        logger.error(f"Error fetching contact messages: {str(e)}")
+        raise HTTPException(status_code=500, detail="Gabim në marrjen e mesazheve")
+
 # Include the router in the main app
 app.include_router(api_router)
 
