@@ -1,0 +1,106 @@
+{
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "success_rate": 100.0,
+  "results": [
+    {
+      "test": "Basic API Connectivity",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-08-22T11:34:07.928833"
+    },
+    {
+      "test": "Contact Submit - Valid Data",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Message ID: a90d0cb7-83e7-4bd2-b010-fc33f35c916e, Response: Mesazhi u d\u00ebrgua me sukses! Do t'ju kontaktojm\u00eb s\u00eb shpejti.",
+      "timestamp": "2025-08-22T11:34:08.024815"
+    },
+    {
+      "test": "Contact Submit - Minimal Data",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Message ID: caa8fc46-b08c-4f7c-8b0e-bbec43f85076",
+      "timestamp": "2025-08-22T11:34:08.075654"
+    },
+    {
+      "test": "Contact Submit - Missing Name",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Correctly rejected with status 422",
+      "timestamp": "2025-08-22T11:34:08.084952"
+    },
+    {
+      "test": "Contact Submit - Missing Email",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Correctly rejected with status 422",
+      "timestamp": "2025-08-22T11:34:08.132126"
+    },
+    {
+      "test": "Contact Submit - Invalid Email",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Correctly rejected with status 422",
+      "timestamp": "2025-08-22T11:34:08.138653"
+    },
+    {
+      "test": "Contact Submit - Long Strings",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Correctly rejected with status 422",
+      "timestamp": "2025-08-22T11:34:08.145115"
+    },
+    {
+      "test": "Contact Messages Retrieval",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Retrieved 2 messages",
+      "timestamp": "2025-08-22T11:34:08.194858"
+    },
+    {
+      "test": "Messages Timestamp Sorting",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Messages correctly sorted by timestamp (newest first)",
+      "timestamp": "2025-08-22T11:34:08.194905"
+    },
+    {
+      "test": "Message Structure Validation",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "All required fields present in messages",
+      "timestamp": "2025-08-22T11:34:08.194916"
+    },
+    {
+      "test": "Contact Messages Retrieval",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Retrieved 2 messages",
+      "timestamp": "2025-08-22T11:34:09.204885"
+    },
+    {
+      "test": "Messages Timestamp Sorting",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "Messages correctly sorted by timestamp (newest first)",
+      "timestamp": "2025-08-22T11:34:09.204931"
+    },
+    {
+      "test": "Message Structure Validation",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "All required fields present in messages",
+      "timestamp": "2025-08-22T11:34:09.204943"
+    },
+    {
+      "test": "Database Integration",
+      "status": "\u2705 PASS",
+      "success": true,
+      "details": "All 2 submitted messages found in database",
+      "timestamp": "2025-08-22T11:34:09.204964"
+    }
+  ]
+}
