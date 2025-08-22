@@ -113,9 +113,9 @@ export const mockData = {
     name: "Alfa Lab",
     address: "Rruga Motrat Qiriazi, Prishtinë, Kosovë",
     phone: "045 550 391",
-    email: "info@alfalab.com",
+    email: "leutrimhaziri91@gmail.com",
     workingHours: {
-      weekdays: "07:00 - 16:00",
+      weekdays: "07:00 - 19:00",
       saturday: "08:00 - 14:00",
       sunday: "Mbyllur"
     }
