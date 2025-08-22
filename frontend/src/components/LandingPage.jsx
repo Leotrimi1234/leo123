@@ -368,7 +368,7 @@ const LandingPage = () => {
               <div className="space-y-3 text-gray-300">
                 <div className="flex justify-between">
                   <span>E Hënë - E Premte</span>
-                  <span className="text-blue-400">07:00 - 16:00</span>
+                  <span className="text-blue-400">07:00 - 19:00</span>
                 </div>
                 <div className="flex justify-between">
                   <span>E Shtunë</span>
