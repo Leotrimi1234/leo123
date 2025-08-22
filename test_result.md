@@ -101,3 +101,49 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Ndërto një faqe ueb të thjeshtë për laboratorin Alfa Lab në Prishtinë me seksion hero, panel foto, shërbime, kontakt form dhe backend për mesazhet nga klientët"
+
+backend:
+  - task: "Contact Messages API"
+    implemented: true
+    working: "NA"
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented ContactMessage model with POST /api/contact/submit and GET /api/contact/messages endpoints. Added email validation with EmailStr. Ready for testing."
+
+frontend:
+  - task: "Contact Form Integration"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/LandingPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Updated contact form to use axios API calls to /api/contact/submit. Added loading states, error handling, and success messages. Removed mock alert."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Contact Messages API"
+    - "Contact Form Integration"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Implemented backend API for contact messages with MongoDB storage and frontend integration. Need to test POST /api/contact/submit endpoint and form submission flow. Backend should store messages with validation and frontend should show success/error messages."
