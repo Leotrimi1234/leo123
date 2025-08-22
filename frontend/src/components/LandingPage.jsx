@@ -15,6 +15,8 @@ const API = `${BACKEND_URL}/api`;
 const LandingPage = () => {
   const [showContactForm, setShowContactForm] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
